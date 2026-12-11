@@ -1,0 +1,40 @@
+{
+  "name": "study-canvas",
+  "version": "0.1.0",
+  "description": "MCP server + React Flow viewer that turns schemas, SQL, OpenAPI specs and outlines into visual canvases",
+  "type": "module",
+  "bin": {
+    "study-canvas": "dist/server/index.js"
+  },
+  "scripts": {
+    "build": "npm run build:server && npm run build:viewer",
+    "build:server": "tsc -p tsconfig.json",
+    "build:viewer": "vite build viewer",
+    "dev:viewer": "vite viewer",
+    "start": "node dist/server/index.js",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p viewer/tsconfig.json --noEmit",
+    "inspect": "npx @modelcontextprotocol/inspector node dist/server/index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@dagrejs/dagre": "^3.1.4",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "@xyflow/react": "^13.1.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}
